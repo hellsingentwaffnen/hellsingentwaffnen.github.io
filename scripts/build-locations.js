@@ -1,10 +1,12 @@
 
 import { existsSync, readdirSync, readFileSync, writeFileSync, rmSync, mkdirSync, copyFileSync, cpSync } from 'fs';
 import { join, basename } from 'path';
+import { fileURLToPath } from 'url';
 import matter from 'gray-matter';
 import { marked } from 'marked';
 import sanitizeHtml from 'sanitize-html';
 
+const __dirname = join(fileURLToPath(new URL('.', import.meta.url)));
 const inputDirectory = join(__dirname, '../location');
 const outputFile = join(__dirname, '../locations.json');
 
