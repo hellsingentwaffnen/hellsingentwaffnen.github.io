@@ -1,18 +1,22 @@
 [
   {
-    "id": 1,
-    "name": "Location Munich",
-    "latitude": 48.1372,
-    "longitude": 11.5756,
-    "address": "Munich, Germany",
-    "description": "Example location in Munich"
+    "id": "hellsing",
+    "title": "hellsing",
+    "name": "Hellsing GmbH",
+    "latitude": 48.1284465323274,
+    "longitude": 11.610551953414529,
+    "address": "Mühldorfstraße 8, 81671 München",
+    "content": "\n## Products\n\ny'all gonna have to create some content here\n\n## History\n\ny'all gonna have to create some content here\n\n## Connections\n\ny'all gonna have to create some content here",
+    "contentHtml": "<h2>Products</h2>\n<p>y'all gonna have to create some content here</p>\n<h2>History</h2>\n<p>y'all gonna have to create some content here</p>\n<h2>Connections</h2>\n<p>y'all gonna have to create some content here</p>\n"
   },
   {
-    "id": 2,
-    "name": "Location Berlin",
-    "latitude": 52.5200,
-    "longitude": 13.4050,
-    "address": "Berlin, Germany",
-    "description": "Example location in Berlin"
+    "id": "knds",
+    "title": "KNDS",
+    "name": "KNDS N.V.",
+    "latitude": 48.19420024250793,
+    "longitude": 11.472784284106437,
+    "address": "Krauss-Maffei-Straße 11, 80997 München-Allach-Untermenzing",
+    "content": "\n## Products\n\ny'all gonna have to create some content here\n\n## History\n\ny'all gonna have to create some content here\n\n## Connections\n\ny'all gonna have to create some content here",
+    "contentHtml": "<h2>Products</h2>\n<p>y'all gonna have to create some content here</p>\n<h2>History</h2>\n<p>y'all gonna have to create some content here</p>\n<h2>Connections</h2>\n<p>y'all gonna have to create some content here</p>\n"
   }
 ]
