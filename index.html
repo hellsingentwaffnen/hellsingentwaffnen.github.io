@@ -21,9 +21,16 @@
         >
     </header>
 
-    <main>
-        <div id="location-list"></div>
+    <main id="app">
+        <div id="list"></div>
         <div id="map"></div>
+
+        <aside id="sidebar" class="hidden">
+            <button id="close-sidebar" aria-label="Close details">Schließen</button>
+            
+
+            <div id="details" class="sidebar-content"></div>
+        </aside>
     </main>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>

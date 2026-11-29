@@ -11,7 +11,7 @@ let locations = [];
 let markers = [];
 
 async function loadLocations() {
-    const list = document.getElementById('location-list');
+    const list = document.getElementById('list');
 
     try {
         const response = await fetch('./locations.json');
@@ -22,7 +22,8 @@ async function loadLocations() {
 
         locations = await response.json();
 
-        displayLocations(locations);
+        buildMarkers(locations);
+        buildList(locations);
 
         // Automatically zoom to include all locations.
         if (markers.length > 0) {
@@ -36,71 +37,75 @@ async function loadLocations() {
     }
 }
 
-function displayLocations(data) {
+function buildMarkers(data) {
     markers.forEach(marker => map.removeLayer(marker));
     markers = [];
 
-    const list = document.getElementById('location-list');
+    const list = document.getElementById('list');
     list.replaceChildren();
 
     data.forEach(location => {
-
-        // Create map marker.
-        const marker = L.marker([
-            location.latitude,
-            location.longitude
-        ]).addTo(map);
-
-        // Build popup safely using DOM elements.
-        const popup = document.createElement('div');
-
-        const title = document.createElement('h3');
-        title.textContent = location.title;
-
-        const name = document.createElement('strong');
-        name.textContent = location.name;
-
-        const address = document.createElement('p');
-        address.textContent = location.address;
-
-        const details = document.createElement('div');
-
-        // HTML was generated and sanitized during the build.
-        details.innerHTML = location.contentHtml || '';
-
-        popup.append(title, name, address, details);
-
-        marker.bindPopup(popup);
-
+        const marker = L.marker([location.latitude, location.longitude]).addTo(map);
+        marker.bindPopup(buildDescriptor(location, false));
+        marker.addEventListener('mouseover', () => {marker.openPopup();});
+        marker.addEventListener('mouseout', () => marker.closePopup());
+        marker.addEventListener('click', () => {showDetails(location)});
         markers.push(marker);
+    });
+}
 
-        // Create location list entry.
-        const item = document.createElement('div');
-        item.className = 'location-item';
+function buildList(data) {
+    const list = document.getElementById('list');
+    list.replaceChildren();
 
-        // const itemTitle = document.createElement('strong');
-        // itemTitle.textContent = location.title;
-
-        const itemName = document.createElement('p');
-        itemName.textContent = location.name;
-
-        const itemAddress = document.createElement('small');
-        itemAddress.textContent = location.address;
-
-        item.append(itemName, itemAddress);
+    data.forEach(location => {
+        const item = buildDescriptor(location, false);
 
         item.addEventListener('click', () => {
             map.setView([
                 location.latitude,
                 location.longitude
             ], 14);
-
-            marker.openPopup();
+            showDetails(location);
         });
 
         list.appendChild(item);
     });
 }
+
+function buildDescriptor(location, long=false) {
+    /**
+     * Builds a descriptor element for a location. Short version for list and popup, long version for details sidebar.
+     */
+    const descriptor = document.createElement('div');
+    descriptor.classList.add('details');
+
+    const title = document.createElement(long?'h1':'h3');
+    title.textContent = location.name;
+
+    const address = document.createElement('p');
+    address.textContent = location.address;
+
+    descriptor.append(title, address);
+
+    if (long) {
+        const content = document.createElement('div');
+        content.innerHTML = location.contentHtml || '';
+        descriptor.append(content);
+    }
+    
+    return descriptor;
+}
+
+function showDetails(location) {
+    const details = document.getElementById('details');
+    details.replaceChildren(buildDescriptor(location, true));
+    document.getElementById('sidebar').classList.remove('hidden');
+}
+
+document.getElementById('close-sidebar').addEventListener('click', () => {
+    document.getElementById('sidebar').classList.add('hidden');
+});
 
 // Search locations.
 document.getElementById('search')
@@ -120,7 +125,7 @@ document.getElementById('search')
             return searchable.includes(query);
         });
 
-        displayLocations(filtered);
+        buildMarkers(filtered);
     });
 
 // Initialize application.

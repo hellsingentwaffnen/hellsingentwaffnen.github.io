@@ -33,29 +33,46 @@ header h1 {
 }
 
 main {
-    display: grid;
-    grid-template-columns: 320px 1fr;
+    display: flex;
+    flex-direction: row;
     height: calc(100vh - 80px);
 }
 
-#map {
-    height: 100%;
-    width: 100%;
-}
-
-#location-list {
+#list {
     overflow-y: auto;
+    flex: 1 1 200px;
+    max-width: 400px;
     padding: 15px;
 }
 
 .location-item {
     padding: 12px;
-    border-bottom: 1px solid #eee;
     cursor: pointer;
 }
 
 .location-item:hover {
     background: #f3f6f9;
+}
+
+#map {
+    height: 100%;
+    /* width: 100%; */
+    flex: 6 1 auto;
+}
+
+#details {
+    padding: 15px;
+    flex: 1 1 320px;
+    max-width: 640px;
+}
+
+#sidebar.hidden {
+    display: none;
+}
+
+#close-sidebar {
+    margin: 8px 8px 8px auto;
+    float: right;
 }
 
 @media (max-width: 700px) {
