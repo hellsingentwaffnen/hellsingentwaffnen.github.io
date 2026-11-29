@@ -2,9 +2,18 @@
 
 Mapping Arms Corporations in and around Munich
 
-[https://hellsingentwaffnen.github.io](https://hellsingentwaffnen.github.io)
+## How to use this repo
 
-To embed this site, include this snippet in your site:
+**Open** the site here: [https://hellsingentwaffnen.github.io](https://hellsingentwaffnen.github.io)
+
+To **contribute**, expand the collection of locations in `./location`:
+
+* add a new location as a new file
+* expand a description or a cross-link
+
+Create a pull request or contact the maintainer for writing access to push to main.
+
+To **embed** this site, include this snippet in your site:
 
 ```
 <iframe
@@ -17,3 +26,5 @@ To embed this site, include this snippet in your site:
     allowfullscreen>
 </iframe>
 ```
+
+Feel free to **fork** this repo to create eg. a visual database of datacenters

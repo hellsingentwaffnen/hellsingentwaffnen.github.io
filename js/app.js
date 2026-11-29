@@ -25,12 +25,6 @@ async function loadLocations() {
         buildMarkers(locations);
         buildList(locations);
 
-        // Automatically zoom to include all locations.
-        if (markers.length > 0) {
-            const bounds = L.featureGroup(markers).getBounds();
-            map.fitBounds(bounds, { padding: [30, 30] });
-        }
-
     } catch (error) {
         console.error('Unable to load locations:', error);
         list.textContent = 'Unable to load locations.';
@@ -51,7 +45,20 @@ function buildMarkers(data) {
         marker.addEventListener('mouseout', () => marker.closePopup());
         marker.addEventListener('click', () => {showDetails(location)});
         markers.push(marker);
+
+        for (const link of Object.keys(location.links || {})) {
+            const target = data.find(other => other.id === link);
+            if (target) {
+                drawLine(location, target);
+            }
+        }
     });
+    
+    // Automatically zoom to include all locations.
+    if (markers.length > 0) {
+        const bounds = L.featureGroup(markers).getBounds();
+        map.fitBounds(bounds, { padding: [30, 30] });
+    }
 }
 
 function buildList(data) {
@@ -62,11 +69,11 @@ function buildList(data) {
         const item = buildDescriptor(location, false);
 
         item.addEventListener('click', () => {
+            showDetails(location);
             map.setView([
                 location.latitude,
                 location.longitude
             ], 14);
-            showDetails(location);
         });
 
         list.appendChild(item);
@@ -92,9 +99,51 @@ function buildDescriptor(location, long=false) {
         const content = document.createElement('div');
         content.innerHTML = location.contentHtml || '';
         descriptor.append(content);
+
+        if (location.links) {
+            const seeAlso = document.createElement('h2');
+            seeAlso.textContent = 'See also';
+            descriptor.append(seeAlso);
+            linkList = document.createElement('ul');
+
+            for (const [other, description] of Object.entries(location.links || {})) {
+                const listItem = document.createElement('li');
+                const target = locations.find(target => target.id === other);
+
+                if (target) {
+                    
+                    const linkElement = document.createElement('a');
+                    linkElement.href = '#';
+                    linkElement.textContent = `${target.name}`;
+                    linkElement.addEventListener('click', event => {
+                        event.preventDefault();
+                        showDetails(target);
+                        map.setView([
+                            target.latitude,
+                            target.longitude
+                        ], 14);
+                    });
+                    listItem.append(linkElement);
+                    listItem.append(document.createTextNode(': ' + description));
+                    // listItem.textContent = other + ' (found): ' + description;
+                } else {
+                    listItem.textContent = other + ': ' + description;
+                }
+                linkList.append(listItem);
+            }
+            descriptor.append(linkList);
+        }
     }
     
     return descriptor;
+}
+
+function drawLine(location1, location2) {
+    const line = L.polyline([
+        [location1.latitude, location1.longitude],
+        [location2.latitude, location2.longitude]
+    ], { color: 'red', weight: 2 }).addTo(map);
+    markers.push(line);
 }
 
 function showDetails(location) {
@@ -126,6 +175,7 @@ document.getElementById('search')
         });
 
         buildMarkers(filtered);
+        buildList(filtered);
     });
 
 // Initialize application.

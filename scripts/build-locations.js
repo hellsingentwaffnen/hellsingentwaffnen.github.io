@@ -42,6 +42,8 @@ async function buildLocations() {
             throw new Error(`Invalid frontmatter in ${file}`);
         }
 
+        const links = data.links || {};
+
         const html = await marked.parse(content);
 
         const safeHtml = sanitizeHtml(html, {
@@ -66,7 +68,8 @@ async function buildLocations() {
             longitude,
             address: data.address,
             content: content,
-            contentHtml: safeHtml
+            contentHtml: safeHtml,
+            links: links
         });
 
         console.log(`Processed: ${file}`);

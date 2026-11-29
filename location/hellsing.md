@@ -4,6 +4,9 @@ name: "Hellsing GmbH"
 lat: 48.1284465323274
 lon: 11.610551953414529
 address: "Mühldorfstraße 8, 81671 München"
+links: 
+  knds: "both are evil"
+  ohb: "also exists"
 ---
 
 ## Products

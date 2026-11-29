@@ -7,7 +7,11 @@
     "longitude": 11.610551953414529,
     "address": "Mühldorfstraße 8, 81671 München",
     "content": "\n## Products\n\ny'all gonna have to create some content here\n\n## History\n\ny'all gonna have to create some content here\n\n## Connections\n\ny'all gonna have to create some content here",
-    "contentHtml": "<h2>Products</h2>\n<p>y'all gonna have to create some content here</p>\n<h2>History</h2>\n<p>y'all gonna have to create some content here</p>\n<h2>Connections</h2>\n<p>y'all gonna have to create some content here</p>\n"
+    "contentHtml": "<h2>Products</h2>\n<p>y'all gonna have to create some content here</p>\n<h2>History</h2>\n<p>y'all gonna have to create some content here</p>\n<h2>Connections</h2>\n<p>y'all gonna have to create some content here</p>\n",
+    "links": {
+      "knds": "both are evil",
+      "ohb": "also exists"
+    }
   },
   {
     "id": "knds",
@@ -17,6 +21,20 @@
     "longitude": 11.472784284106437,
     "address": "Krauss-Maffei-Straße 11, 80997 München-Allach-Untermenzing",
     "content": "\n## Products\n\ny'all gonna have to create some content here\n\n## History\n\ny'all gonna have to create some content here\n\n## Connections\n\ny'all gonna have to create some content here",
-    "contentHtml": "<h2>Products</h2>\n<p>y'all gonna have to create some content here</p>\n<h2>History</h2>\n<p>y'all gonna have to create some content here</p>\n<h2>Connections</h2>\n<p>y'all gonna have to create some content here</p>\n"
+    "contentHtml": "<h2>Products</h2>\n<p>y'all gonna have to create some content here</p>\n<h2>History</h2>\n<p>y'all gonna have to create some content here</p>\n<h2>Connections</h2>\n<p>y'all gonna have to create some content here</p>\n",
+    "links": {}
+  },
+  {
+    "id": "ohb",
+    "title": "ohb",
+    "name": "OHB System AG",
+    "latitude": 48.09148388591119,
+    "longitude": 11.27989819863969,
+    "address": "Manfred-Fuchs-Straße 1, 82234 Weßling-Oberpfaffenhofen",
+    "content": "\n## Products\n\ny'all gonna have to create some content here\n\n## History\n\ny'all gonna have to create some content here\n\n## Connections\n\ny'all gonna have to create some content here",
+    "contentHtml": "<h2>Products</h2>\n<p>y'all gonna have to create some content here</p>\n<h2>History</h2>\n<p>y'all gonna have to create some content here</p>\n<h2>Connections</h2>\n<p>y'all gonna have to create some content here</p>\n",
+    "links": {
+      "knds": "western"
+    }
   }
 ]
