@@ -30,6 +30,8 @@ To **embed** this site, include this snippet in your site:
 </iframe>
 ```
 
+Please **clone** this repo in case it gets taken down. "Security" institutions might deem it dangerous to compile publically available data.
+
 Feel free to **fork** this repo to create eg. a visual database of datacenters
 
 Location data should follow the following template:
