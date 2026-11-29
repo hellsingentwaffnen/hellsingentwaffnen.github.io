@@ -1,27 +1,27 @@
 
-const fs = require('fs');
-const path = require('path');
-const matter = require('gray-matter');
-const { marked } = require('marked');
-const sanitizeHtml = require('sanitize-html');
+import { existsSync, readdirSync, readFileSync, writeFileSync, rmSync, mkdirSync, copyFileSync, cpSync } from 'fs';
+import { join, basename } from 'path';
+import matter from 'gray-matter';
+import { marked } from 'marked';
+import sanitizeHtml from 'sanitize-html';
 
-const inputDirectory = path.join(__dirname, '../location');
-const outputFile = path.join(__dirname, '../locations.json');
+const inputDirectory = join(__dirname, '../location');
+const outputFile = join(__dirname, '../locations.json');
 
 async function buildLocations() {
-    if (!fs.existsSync(inputDirectory)) {
+    if (!existsSync(inputDirectory)) {
         throw new Error('Location directory does not exist.');
     }
 
-    const files = fs.readdirSync(inputDirectory)
+    const files = readdirSync(inputDirectory)
         .filter(file => file.endsWith('.md'))
         .sort();
 
     const locations = [];
 
     for (const file of files) {
-        const filePath = path.join(inputDirectory, file);
-        const source = fs.readFileSync(filePath, 'utf8');
+        const filePath = join(inputDirectory, file);
+        const source = readFileSync(filePath, 'utf8');
 
         const { data, content } = matter(source);
 
@@ -61,7 +61,7 @@ async function buildLocations() {
         });
 
         locations.push({
-            id: path.basename(file, '.md'),
+            id: basename(file, '.md'),
             title: data.title,
             name: data.name,
             latitude,
@@ -75,7 +75,7 @@ async function buildLocations() {
         console.log(`Processed: ${file}`);
     }
 
-    fs.writeFileSync(
+    writeFileSync(
         outputFile,
         JSON.stringify(locations, null, 2),
         'utf8'
@@ -90,23 +90,23 @@ buildLocations().catch(error => {
     process.exit(1);
 });
 
-const distDirectory = path.join(__dirname, '../dist');
+const distDirectory = join(__dirname, '../dist');
 
-fs.rmSync(distDirectory, { recursive: true, force: true });
-fs.mkdirSync(distDirectory, { recursive: true });
+rmSync(distDirectory, { recursive: true, force: true });
+mkdirSync(distDirectory, { recursive: true });
 
 for (const file of ['index.html', 'locations.json']) {
-    fs.copyFileSync(
-        path.join(__dirname, '..', file),
-        path.join(distDirectory, file)
+    copyFileSync(
+        join(__dirname, '..', file),
+        join(distDirectory, file)
     );
 }
 
 for (const directory of ['css', 'js', 'assets']) {
-    const source = path.join(__dirname, '..', directory);
+    const source = join(__dirname, '..', directory);
 
-    if (fs.existsSync(source)) {
-        fs.cpSync(source, path.join(distDirectory, directory), {
+    if (existsSync(source)) {
+        cpSync(source, join(distDirectory, directory), {
             recursive: true
         });
     }
