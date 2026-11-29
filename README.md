@@ -6,12 +6,15 @@ Mapping Arms Corporations in and around Munich
 
 **Open** the site here: [https://hellsingentwaffnen.github.io](https://hellsingentwaffnen.github.io)
 
-To **contribute**, expand the collection of locations in `./location`:
+To **contribute**, update the app or expand the collection of locations in `./location`:
 
 * add a new location as a new file
 * expand a description or a cross-link
 
-Create a pull request or contact the maintainer for writing access to push to main.
+Please 
+1. Create a pull request OR
+2. contact the maintainer for writing access to push to main OR
+3. send your updates to the maintainer
 
 To **embed** this site, include this snippet in your site:
 
@@ -28,3 +31,30 @@ To **embed** this site, include this snippet in your site:
 ```
 
 Feel free to **fork** this repo to create eg. a visual database of datacenters
+
+Location data should follow the following template:
+
+```
+---
+title: *short title, identical to file name*
+name: *full name of the company in double quotes*
+lat: *latitude, arbitrary precision*
+lon: *longitude, arbitrary precision*
+address: *full address in double quotes*
+links: 
+  other_corp1: *describe the connection*
+  other_corp2: *describe the connection*
+---
+
+## Products
+
+<Content>
+
+## History
+
+<Content>
+
+## Connections
+
+<Content>
+```
