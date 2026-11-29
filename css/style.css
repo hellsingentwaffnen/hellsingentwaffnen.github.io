@@ -18,6 +18,7 @@ header {
     gap: 15px;
     flex-wrap: wrap;
     flex: 0 0 auto;
+    border-bottom: 1px solid #ccc;
 }
 
 header h1 {
@@ -40,18 +41,18 @@ main {
 
 #list {
     overflow-y: auto;
-    flex: 1 1 200px;
+    width: 20%;
+    min-width: 200px;
     max-width: 400px;
-    padding: 15px;
-}
-
-.location-item {
     padding: 12px;
-    cursor: pointer;
 }
 
-.location-item:hover {
-    background: #f3f6f9;
+#list > .details {
+    padding: 12px;
+    border-bottom: 1px solid #ccc;
+}
+#list > .details:hover {
+    background-color: #eee;
 }
 
 #map {
@@ -60,10 +61,11 @@ main {
     flex: 6 1 auto;
 }
 
-#details {
+#sidebar {
     padding: 15px;
-    flex: 1 1 320px;
-    max-width: 640px;
+    width: 30%;
+    min-width: 300px;
+    max-width: 600px;
 }
 
 #sidebar.hidden {
