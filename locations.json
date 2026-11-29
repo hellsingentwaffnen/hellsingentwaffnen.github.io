@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "name": "Location Munich",
+    "latitude": 48.1372,
+    "longitude": 11.5756,
+    "address": "Munich, Germany",
+    "description": "Example location in Munich"
+  },
+  {
+    "id": 2,
+    "name": "Location Berlin",
+    "latitude": 52.5200,
+    "longitude": 13.4050,
+    "address": "Berlin, Germany",
+    "description": "Example location in Berlin"
+  }
+]
