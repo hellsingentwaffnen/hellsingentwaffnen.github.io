@@ -35,6 +35,9 @@ jobs:
       - name: Build locations
         run: npm run build
 
+      - name: Verify generated site data
+        run: test -s dist/locations.json
+
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:

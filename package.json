@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "node scripts/build-locations.js"
+    "build:locations": "node scripts/build-locations.js",
+    "build": "npm run build:locations"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

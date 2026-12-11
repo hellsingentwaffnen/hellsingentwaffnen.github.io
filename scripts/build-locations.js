@@ -93,29 +93,33 @@ async function buildLocations() {
     console.log(`Output: ${outputFile}`);
 }
 
-buildLocations().catch(error => {
+async function buildSite() {
+    await buildLocations();
+
+    const distDirectory = join(__dirname, '../dist');
+
+    rmSync(distDirectory, { recursive: true, force: true });
+    mkdirSync(distDirectory, { recursive: true });
+
+    for (const file of ['index.html', 'locations.json']) {
+        copyFileSync(
+            join(__dirname, '..', file),
+            join(distDirectory, file)
+        );
+    }
+
+    for (const directory of ['css', 'js', 'assets']) {
+        const source = join(__dirname, '..', directory);
+
+        if (existsSync(source)) {
+            cpSync(source, join(distDirectory, directory), {
+                recursive: true
+            });
+        }
+    }
+}
+
+buildSite().catch(error => {
     console.error(error);
     process.exit(1);
 });
-
-const distDirectory = join(__dirname, '../dist');
-
-rmSync(distDirectory, { recursive: true, force: true });
-mkdirSync(distDirectory, { recursive: true });
-
-for (const file of ['index.html', 'locations.json']) {
-    copyFileSync(
-        join(__dirname, '..', file),
-        join(distDirectory, file)
-    );
-}
-
-for (const directory of ['css', 'js', 'assets']) {
-    const source = join(__dirname, '..', directory);
-
-    if (existsSync(source)) {
-        cpSync(source, join(distDirectory, directory), {
-            recursive: true
-        });
-    }
-}
