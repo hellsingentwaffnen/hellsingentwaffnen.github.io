@@ -27,19 +27,25 @@ async function buildLocations() {
 
         const { data, content } = matter(source);
 
-        const latitude = Number(data.lat);
-        const longitude = Number(data.lon);
+        const hasLatitude = data.lat !== null && data.lat !== undefined;
+        const hasLongitude = data.lon !== null && data.lon !== undefined;
+        const latitude = hasLatitude ? Number(data.lat) : null;
+        const longitude = hasLongitude ? Number(data.lon) : null;
+        const hasCoordinates = hasLatitude && hasLongitude;
 
         if (
             !data.title ||
             !data.name ||
             !data.address ||
-            !Number.isFinite(latitude) ||
-            !Number.isFinite(longitude) ||
-            latitude < -90 ||
-            latitude > 90 ||
-            longitude < -180 ||
-            longitude > 180
+            hasLatitude !== hasLongitude ||
+            (hasCoordinates && (
+                !Number.isFinite(latitude) ||
+                !Number.isFinite(longitude) ||
+                latitude < -90 ||
+                latitude > 90 ||
+                longitude < -180 ||
+                longitude > 180
+            ))
         ) {
             throw new Error(`Invalid frontmatter in ${file}`);
         }

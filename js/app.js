@@ -10,6 +10,10 @@ L.tileLayer(
 let locations = [];
 let markers = [];
 
+function hasCoordinates(location) {
+    return Number.isFinite(location.latitude) && Number.isFinite(location.longitude);
+}
+
 async function loadLocations() {
     const list = document.getElementById('list');
 
@@ -39,16 +43,18 @@ function buildMarkers(data) {
     list.replaceChildren();
 
     data.forEach(location => {
-        const marker = L.marker([location.latitude, location.longitude]).addTo(map);
-        marker.bindPopup(buildDescriptor(location, false));
-        marker.addEventListener('mouseover', () => {marker.openPopup();});
-        marker.addEventListener('mouseout', () => marker.closePopup());
-        marker.addEventListener('click', () => {showDetails(location)});
-        markers.push(marker);
+        if (hasCoordinates(location)) {
+            const marker = L.marker([location.latitude, location.longitude]).addTo(map);
+            marker.bindPopup(buildDescriptor(location, false));
+            marker.addEventListener('mouseover', () => {marker.openPopup();});
+            marker.addEventListener('mouseout', () => marker.closePopup());
+            marker.addEventListener('click', () => {showDetails(location)});
+            markers.push(marker);
+        }
 
         for (const link of Object.keys(location.links || {})) {
             const target = data.find(other => other.id === link);
-            if (target) {
+            if (target && hasCoordinates(location) && hasCoordinates(target)) {
                 drawLine(location, target);
             }
         }
@@ -70,10 +76,9 @@ function buildList(data) {
 
         item.addEventListener('click', () => {
             showDetails(location);
-            map.setView([
-                location.latitude,
-                location.longitude
-            ], 14);
+            if (hasCoordinates(location)) {
+                map.setView([location.latitude, location.longitude], 14);
+            }
         });
 
         list.appendChild(item);
@@ -118,10 +123,9 @@ function buildDescriptor(location, long=false) {
                     linkElement.addEventListener('click', event => {
                         event.preventDefault();
                         showDetails(target);
-                        map.setView([
-                            target.latitude,
-                            target.longitude
-                        ], 14);
+                        if (hasCoordinates(target)) {
+                            map.setView([target.latitude, target.longitude], 14);
+                        }
                     });
                     listItem.append(linkElement);
                     listItem.append(document.createTextNode(': ' + description));
