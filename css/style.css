@@ -66,6 +66,7 @@ main {
     width: 30%;
     min-width: 300px;
     max-width: 600px;
+    overflow-y: auto;
 }
 
 #sidebar.hidden {
